@@ -1,0 +1,25 @@
+# Code map
+
+Where to start reading in the code, by area, with the tests that cover it. The five contracts that
+cut across these areas are described in [Architecture contracts](../architecture-contracts.md).
+
+| Area | Core entry points | Relevant tests |
+|---|---|---|
+| Model/provider harness and adapter boundary | [model_invocation.py](../../src/resource_librarian/model_invocation.py) | [test_model_invocation.py](../../tests/test_model_invocation.py) |
+| Describing what a new model can do | [model_expectation_authoring.py](../../src/resource_librarian/model_expectation_authoring.py) | [test_model_expectation_authoring.py](../../tests/test_model_expectation_authoring.py) |
+| Task-specific model assignment and qualification | [role_routes.py](../../src/resource_librarian/role_routes.py) | [test_role_route_bindings.py](../../tests/test_role_route_bindings.py) |
+| Calls from people and outside agents | [mcp_server.py](../../src/resource_librarian/mcp_server.py), [work_service.py](../../src/resource_librarian/work_service.py) | [test_mcp_work.py](../../tests/test_mcp_work.py) |
+| Service slots vs. agent roles | [service_routes.py](../../src/resource_librarian/service_routes.py), [service_adapters.py](../../src/resource_librarian/service_adapters.py) | [test_service_adapters.py](../../tests/test_service_adapters.py) |
+| Core database/index ownership | [index.py](../../src/resource_librarian/index.py) | [test_index_ownership_runtime.py](../../tests/test_index_ownership_runtime.py) |
+| Database/graph generation receipts | [geo_service.py](../../src/resource_librarian/geo_service.py), [graph_evidence.py](../../src/resource_librarian/graph_evidence.py) | [test_geo_receipts.py](../../tests/test_geo_receipts.py), [test_graph_evidence.py](../../tests/test_graph_evidence.py) |
+| Ingestion and derived-data lifecycle | [intake.py](../../src/resource_librarian/intake.py), [dik.py](../../src/resource_librarian/dik.py), [batch.py](../../src/resource_librarian/batch.py) | [test_intake.py](../../tests/test_intake.py), [test_dik.py](../../tests/test_dik.py) |
+| Internal, external, and generated content | [staging.py](../../src/resource_librarian/staging.py), [folder_intake.py](../../src/resource_librarian/folder_intake.py) | [test_phase8_evidence_authorship.py](../../tests/test_phase8_evidence_authorship.py) |
+| Evidence, provenance, and citation | [evidence.py](../../src/resource_librarian/evidence.py), [graph_evidence.py](../../src/resource_librarian/graph_evidence.py) | [test_evidence.py](../../tests/test_evidence.py), [test_graph_evidence.py](../../tests/test_graph_evidence.py) |
+| Staging, approval, and durable writes | [staging.py](../../src/resource_librarian/staging.py), [broker.py](../../src/resource_librarian/broker.py) | [test_staging_safety.py](../../tests/test_staging_safety.py), [test_broker.py](../../tests/test_broker.py) |
+| Tool registry, broker, MCP, and plugins | [registry.py](../../src/resource_librarian/registry.py), [broker.py](../../src/resource_librarian/broker.py), [mcp_client.py](../../src/resource_librarian/mcp_client.py), [plugin_contract.py](../../src/resource_librarian/plugin_contract.py) | [test_broker.py](../../tests/test_broker.py), [test_mcp_client.py](../../tests/test_mcp_client.py) |
+| Coding assignments (work tickets) | [work_service.py](../../src/resource_librarian/work_service.py), [tools/work.py](../../src/resource_librarian/tools/work.py) | [test_work_service.py](../../tests/test_work_service.py), [test_mcp_work.py](../../tests/test_mcp_work.py) |
+| Durable session, context, recovery, cancellation | [work_context.py](../../src/resource_librarian/work_context.py), [work_service.py](../../src/resource_librarian/work_service.py), [coordination.py](../../src/resource_librarian/coordination.py) | [test_work_service.py](../../tests/test_work_service.py), [test_cancel_turn.py](../../tests/test_cancel_turn.py) |
+| Verification, Oracle/Doctor, and closure | [repair.py](../../src/resource_librarian/repair.py), [verification_receipts.py](../../src/resource_librarian/verification_receipts.py) | [test_repair_loop.py](../../tests/test_repair_loop.py), [test_review_gate.py](../../tests/test_review_gate.py) |
+| Human-edit concurrency and filesystem safety | [coordination.py](../../src/resource_librarian/coordination.py), [index.py](../../src/resource_librarian/index.py) | [test_index_ownership_runtime.py](../../tests/test_index_ownership_runtime.py), [test_staging_safety.py](../../tests/test_staging_safety.py) |
+| Standalone applications and client compatibility | [plugin_contract.py](../../src/resource_librarian/plugin_contract.py), [geo_service.py](../../src/resource_librarian/geo_service.py) | [test_geo_service.py](../../tests/test_geo_service.py), [test_mcp_client.py](../../tests/test_mcp_client.py) |
+| Budgets and release checks | [usage_log.py](../../src/resource_librarian/usage_log.py), [work_service.py](../../src/resource_librarian/work_service.py) | [test_spend_integrity.py](../../tests/test_spend_integrity.py), [test_release_versions.py](../../tests/test_release_versions.py) |

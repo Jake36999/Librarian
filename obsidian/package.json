@@ -1,0 +1,16 @@
+{
+  "name": "librarian-obsidian",
+  "private": true,
+  "version": "3.0.2",
+  "description": "Librarian in Obsidian: starts the local core and mounts the interface in a view",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "npm run check && node build.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "0.28.2",
+    "obsidian": "1.13.1",
+    "typescript": "^5.6.0"
+  }
+}

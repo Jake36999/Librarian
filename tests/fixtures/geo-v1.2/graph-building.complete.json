@@ -1,0 +1,44 @@
+{
+  "receipt_version": "1.2",
+  "receipt_kind": "graph_building",
+  "status": "complete",
+  "graph_id": "g_0123456789abcdef01234567",
+  "label": "own-system",
+  "snapshot_id": "snapshot:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "parser_version": {
+    "extractor_version": "python-ast-symtable-v6-comment-blocks-mention-filter",
+    "python_grammar": "3.11",
+    "normalization_version": "py-ast-v1",
+    "adapters": {},
+    "version_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "coverage": {
+    "status": "complete",
+    "files_total": 2,
+    "files_parsed": 2,
+    "files_unparsed": 0,
+    "empty_input": false,
+    "unparsed_files": []
+  },
+  "changed_entity_ids": {
+    "basis": "initial_snapshot",
+    "previous_snapshot_id": null,
+    "added": [
+      "entity:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "changed": [],
+    "deleted": []
+  },
+  "counts": {
+    "entities": 5,
+    "relationships": 1,
+    "evidence": 1,
+    "documentary_incidences": 0,
+    "files_total": 2,
+    "files_parsed": 2,
+    "files_unparsed": 0
+  },
+  "written": true,
+  "refusal_code": null,
+  "reason": null
+}

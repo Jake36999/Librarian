@@ -1,0 +1,41 @@
+{
+  "receipt_version": "1.2",
+  "receipt_kind": "paper_import",
+  "status": "partial",
+  "published": true,
+  "graph_id": "g_0123456789abcdef01234567",
+  "graph_label": "papers",
+  "document_id": "doc:1",
+  "cite_as": "papers/doc:1",
+  "source_identity": {
+    "file_path": "G:/Libraries/Fixture/coverage-unknown.pdf",
+    "original_path": "G:\\Libraries\\Fixture\\coverage-unknown.pdf",
+    "source_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "artifact_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "authorship": "third_party",
+    "source_note_id": "Sources/Coverage Unknown Fixture.md"
+  },
+  "counts": {
+    "documents_total": 1,
+    "sections": 1,
+    "claims": 0,
+    "concepts": 0,
+    "defines_concepts": 0,
+    "mentions_concepts": 0,
+    "page_count": 1
+  },
+  "content_coverage": {
+    "basis": "coverage_unknown",
+    "page_count_known": true,
+    "readable_words": 12,
+    "empty_input": false,
+    "reading_status": null
+  },
+  "paper_database": "G:\\Libraries\\Fixture\\.librarian\\geographer\\graphs\\g_0123456789abcdef01234567\\papers-native-covunk.sqlite",
+  "previous_paper_database": null,
+  "status_reasons": [
+    "COVERAGE_UNKNOWN: readable 1-page input (12 words) published with 0 claims, 0 concepts, and no confirmed reading completion"
+  ],
+  "refusal_code": null,
+  "reason": null
+}

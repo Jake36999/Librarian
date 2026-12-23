@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# Product name: Librarian.  `resource-librarian` remains the distribution and
+# CLI compatibility alias.
+name = "resource-librarian"
+version = "3.0.2"
+description = "Librarian: a Windows-local research and agentic co-work Core"
+requires-python = ">=3.11,<3.14"
+license = "MIT"
+# keyring selects Windows Credential Manager on supported Windows hosts.  It
+# is a runtime dependency rather than an optional extra so the secure default
+# is actually present in a production Core; KeyStore still reports a
+# structured fallback only when the OS/backend is unavailable.
+dependencies = ["PyYAML>=6", "keyring>=25,<27", "jsonschema>=4",
+                "tree-sitter>=0.24,<0.26", "tree-sitter-javascript==0.25.0",
+                "tree-sitter-typescript==0.23.2"]
+
+[project.optional-dependencies]
+search = ["numpy>=1.26"]
+embed = ["numpy>=1.26", "model2vec>=0.4"]
+# pypdfium2 renders a page without a text layer for OCR (BSD/Apache; PyMuPDF is AGPL); Pillow encodes it.
+pdf = ["pypdf>=4", "pypdfium2>=4", "Pillow>=10"]
+mcp = ["mcp>=2.2,<3"]
+# `build` keeps the source-install developer workflow able to exercise the
+# same wheel path as release CI; it is not a runtime dependency in a shipped
+# hash-locked wheelhouse.
+dev = ["pytest>=8", "numpy>=1.26", "pypdf>=4", "pypdfium2>=4", "Pillow>=10", "mcp>=2.2,<3", "build>=1.2", "jsonschema>=4"]
+
+[project.scripts]
+librarian = "resource_librarian.cli:main"
+resource-librarian = "resource_librarian.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+resource_librarian = ["starter/**/*", "starter/*", "standard/**/*", "ui/*"]
+"resource_librarian.development" = ["*.schema.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: scale tests on synthetic vaults (run with -m slow)"]
+addopts = "-m 'not slow'"

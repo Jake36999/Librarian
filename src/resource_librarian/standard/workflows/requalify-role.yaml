@@ -1,0 +1,26 @@
+workflow: requalify-role
+purpose: find a replacement model for a role whose model cannot do the live work in its format or time, qualify it in the work's reply format under a USD ceiling, and assign it only on its own passing evidence (remedy R6)
+inputs:
+  role: {type: string}
+  failing_model: {type: string}
+  budget_usd: {type: number, default: 0.5}
+steps:
+  - id: requalify
+    action: role_requalify
+    args:
+      role: {from: inputs.role}
+      failing_model: {from: inputs.failing_model}
+      budget_usd: {from: inputs.budget_usd}
+  - id: assign
+    action: role_assign
+    when: {from: steps.requalify.found, is: true}
+    args:
+      role: {from: inputs.role}
+      model: {from: steps.requalify.proposed_model}
+      evidence_runs: {from: steps.requalify.evidence_runs}
+      defer: true
+outputs:
+  found: {from: steps.requalify.found}
+  proposed_model: {from: steps.requalify.proposed_model}
+  evidence_runs: {from: steps.requalify.evidence_runs}
+  reason: {from: steps.requalify.reason}

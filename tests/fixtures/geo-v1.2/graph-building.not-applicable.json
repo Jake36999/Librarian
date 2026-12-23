@@ -1,0 +1,42 @@
+{
+  "receipt_version": "1.2",
+  "receipt_kind": "graph_building",
+  "status": "not_applicable",
+  "graph_id": null,
+  "label": null,
+  "snapshot_id": null,
+  "parser_version": {
+    "extractor_version": "python-ast-symtable-v6-comment-blocks-mention-filter",
+    "python_grammar": "3.11",
+    "normalization_version": "py-ast-v1",
+    "adapters": {},
+    "version_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "coverage": {
+    "status": "not_applicable",
+    "files_total": 0,
+    "files_parsed": 0,
+    "files_unparsed": 0,
+    "empty_input": false,
+    "unparsed_files": []
+  },
+  "changed_entity_ids": {
+    "basis": "not_applicable",
+    "previous_snapshot_id": null,
+    "added": [],
+    "changed": [],
+    "deleted": []
+  },
+  "counts": {
+    "entities": 0,
+    "relationships": 0,
+    "evidence": 0,
+    "documentary_incidences": 0,
+    "files_total": 0,
+    "files_parsed": 0,
+    "files_unparsed": 0
+  },
+  "written": false,
+  "refusal_code": null,
+  "reason": "no accepted non-excluded folders"
+}

@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://geographer.local/contracts/v1.2/paper-import.receipt.schema.json",
+  "title": "Geo-Grapher Paper Import Receipt (v1.2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt_version",
+    "receipt_kind",
+    "status",
+    "published",
+    "graph_id",
+    "graph_label",
+    "document_id",
+    "cite_as",
+    "source_identity",
+    "counts",
+    "content_coverage",
+    "paper_database",
+    "previous_paper_database",
+    "status_reasons",
+    "refusal_code",
+    "reason"
+  ],
+  "properties": {
+    "receipt_version": { "const": "1.2" },
+    "receipt_kind": { "const": "paper_import" },
+    "status": {
+      "type": "string",
+      "enum": ["complete", "partial", "refused", "not_applicable"]
+    },
+    "published": { "type": "boolean" },
+    "graph_id": { "type": ["string", "null"], "minLength": 1 },
+    "graph_label": { "type": ["string", "null"], "minLength": 1 },
+    "document_id": {
+      "type": ["string", "null"],
+      "pattern": "^doc:[1-9][0-9]*$"
+    },
+    "cite_as": { "type": ["string", "null"], "minLength": 1 },
+    "source_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file_path",
+        "original_path",
+        "source_sha256",
+        "artifact_sha256",
+        "authorship",
+        "source_note_id"
+      ],
+      "properties": {
+        "file_path": { "type": ["string", "null"], "minLength": 1 },
+        "original_path": { "type": ["string", "null"], "minLength": 1 },
+        "source_sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "artifact_sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "authorship": {
+          "type": ["string", "null"],
+          "enum": ["owner_created", "generated", "third_party", null]
+        },
+        "source_note_id": { "type": ["string", "null"], "minLength": 1 }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "documents_total",
+        "sections",
+        "claims",
+        "concepts",
+        "defines_concepts",
+        "mentions_concepts",
+        "page_count"
+      ],
+      "properties": {
+        "documents_total": { "type": "integer", "minimum": 0 },
+        "sections": { "type": "integer", "minimum": 0 },
+        "claims": { "type": "integer", "minimum": 0 },
+        "concepts": { "type": "integer", "minimum": 0 },
+        "defines_concepts": { "type": "integer", "minimum": 0 },
+        "mentions_concepts": { "type": "integer", "minimum": 0 },
+        "page_count": { "type": ["integer", "null"], "minimum": 1 }
+      }
+    },
+    "content_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis",
+        "page_count_known",
+        "readable_words",
+        "empty_input",
+        "reading_status"
+      ],
+      "properties": {
+        "basis": {
+          "type": "string",
+          "enum": [
+            "extracted_content",
+            "known_empty",
+            "coverage_unknown",
+            "missing_extraction",
+            "refused",
+            "not_applicable"
+          ]
+        },
+        "page_count_known": { "type": "boolean" },
+        "readable_words": { "type": "integer", "minimum": 0 },
+        "empty_input": { "type": "boolean" },
+        "reading_status": {
+          "type": ["string", "null"],
+          "enum": ["complete", "partial", "empty", "not_run", "unknown", null]
+        }
+      }
+    },
+    "paper_database": { "type": ["string", "null"], "minLength": 1 },
+    "previous_paper_database": { "type": ["string", "null"], "minLength": 1 },
+    "status_reasons": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "refusal_code": { "type": ["string", "null"], "minLength": 1 },
+    "reason": { "type": ["string", "null"], "minLength": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "complete" } } },
+      "then": {
+        "properties": {
+          "published": { "const": true },
+          "document_id": { "type": "string", "pattern": "^doc:[1-9][0-9]*$" },
+          "cite_as": { "type": "string", "minLength": 1 },
+          "paper_database": { "type": "string", "minLength": 1 },
+          "refusal_code": { "type": "null" },
+          "counts": {
+            "properties": {
+              "page_count": { "type": "integer", "minimum": 1 }
+            }
+          },
+          "content_coverage": {
+            "properties": {
+              "basis": { "enum": ["extracted_content", "known_empty"] },
+              "page_count_known": { "const": true }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "content_coverage": {
+                  "properties": { "basis": { "const": "known_empty" } }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "content_coverage": {
+                  "properties": {
+                    "reading_status": { "const": "empty" },
+                    "empty_input": { "const": true },
+                    "readable_words": { "const": 0 }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "allOf": [
+                {
+                  "properties": {
+                    "counts": {
+                      "properties": { "page_count": { "type": "integer", "minimum": 2 } }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "content_coverage": {
+                      "properties": { "readable_words": { "type": "integer", "minimum": 1 } }
+                    }
+                  }
+                }
+              ]
+            },
+            "then": {
+              "anyOf": [
+                { "properties": { "counts": { "properties": { "claims": { "minimum": 1 } } } } },
+                { "properties": { "counts": { "properties": { "concepts": { "minimum": 1 } } } } }
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "counts": {
+                  "properties": {
+                    "page_count": { "const": 1 },
+                    "claims": { "const": 0 },
+                    "concepts": { "const": 0 }
+                  }
+                },
+                "content_coverage": {
+                  "properties": { "readable_words": { "type": "integer", "minimum": 1 } }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "content_coverage": {
+                  "properties": { "reading_status": { "const": "complete" } }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "partial" } } },
+      "then": {
+        "properties": {
+          "published": { "const": true },
+          "document_id": { "type": "string", "pattern": "^doc:[1-9][0-9]*$" },
+          "cite_as": { "type": "string", "minLength": 1 },
+          "paper_database": { "type": "string", "minLength": 1 },
+          "status_reasons": { "minItems": 1 },
+          "refusal_code": { "type": "null" },
+          "content_coverage": {
+            "properties": {
+              "basis": { "enum": ["coverage_unknown", "missing_extraction"] },
+              "empty_input": { "const": false }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "refused" } } },
+      "then": {
+        "properties": {
+          "published": { "const": false },
+          "document_id": { "type": "null" },
+          "cite_as": { "type": "null" },
+          "refusal_code": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 },
+          "content_coverage": {
+            "properties": {
+              "basis": { "const": "refused" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "not_applicable" } } },
+      "then": {
+        "properties": {
+          "published": { "const": false },
+          "document_id": { "type": "null" },
+          "cite_as": { "type": "null" },
+          "refusal_code": { "type": "null" },
+          "reason": { "type": "string", "minLength": 1 },
+          "content_coverage": {
+            "properties": {
+              "basis": { "const": "not_applicable" }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

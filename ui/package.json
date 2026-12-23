@@ -1,0 +1,17 @@
+{
+  "name": "librarian-ui",
+  "private": true,
+  "version": "3.0.2",
+  "description": "The Librarian interface: one bundle, mounted by the website and the Obsidian plugin",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "npm run check && node build.mjs",
+    "smoke": "node run-smoke.mjs",
+    "smoke:work": "node run-smoke.mjs --work"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.63.0",
+    "typescript": "^5.6.0"
+  }
+}

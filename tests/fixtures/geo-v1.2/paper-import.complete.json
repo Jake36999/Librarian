@@ -1,0 +1,39 @@
+{
+  "receipt_version": "1.2",
+  "receipt_kind": "paper_import",
+  "status": "complete",
+  "published": true,
+  "graph_id": "g_0123456789abcdef01234567",
+  "graph_label": "papers",
+  "document_id": "doc:1",
+  "cite_as": "papers/doc:1",
+  "source_identity": {
+    "file_path": "G:/Libraries/Fixture/original.pdf",
+    "original_path": "G:\\Libraries\\Fixture\\original.pdf",
+    "source_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "artifact_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "authorship": "third_party",
+    "source_note_id": "Sources/Fixture Paper.md"
+  },
+  "counts": {
+    "documents_total": 1,
+    "sections": 3,
+    "claims": 4,
+    "concepts": 2,
+    "defines_concepts": 1,
+    "mentions_concepts": 1,
+    "page_count": 5
+  },
+  "content_coverage": {
+    "basis": "extracted_content",
+    "page_count_known": true,
+    "readable_words": 1200,
+    "empty_input": false,
+    "reading_status": "complete"
+  },
+  "paper_database": "G:\\Libraries\\Fixture\\.librarian\\geographer\\graphs\\g_0123456789abcdef01234567\\papers-native-abc.sqlite",
+  "previous_paper_database": null,
+  "status_reasons": [],
+  "refusal_code": null,
+  "reason": null
+}

@@ -1,0 +1,11 @@
+# Input only.  Stable releases generate requirements.release.lock with
+# pip-compile --generate-hashes and ship its matching wheelhouse.  Do not use
+# this unpinned file with the production bootstrapper.
+PyYAML>=6
+keyring>=25,<27
+
+# Core runtime dependencies used by offline repository analysis.
+jsonschema>=4
+tree-sitter>=0.24,<0.26
+tree-sitter-javascript==0.25.0
+tree-sitter-typescript==0.23.2

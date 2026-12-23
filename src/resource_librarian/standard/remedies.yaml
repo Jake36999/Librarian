@@ -1,0 +1,50 @@
+# Mapped remedies for the Doctor repair loop.
+# Each entry maps a ticket class and scope prefix to a bounded workflow over existing actions,
+# its maximum mandate, and a compensation description (shown on failure, never auto-run).
+version: 1
+remedies:
+  R5:
+    title: "Re-index unfindable accepted note"
+    ticket_class: mapped_shortfall
+    scope_prefix: "findability:"
+    workflow: reindex-note
+    workflow_inputs:
+      rebuild: true
+    mandate:
+      max_tier: contribute
+      effects: [read, write]
+      changes: [indexes]
+      open_world: false
+      max_steps: 3
+      max_paid_calls: 0
+      writes_originals: false
+    compensation: >
+      None required: the search index is derived and disposable; no note or attached original was
+      modified. Inspect the note's frontmatter and inbound Topic or Master Index links manually.
+  R6:
+    title: "Re-qualify and swap a role's unsuitable model"
+    ticket_class: unsuitable_role_model
+    scope_prefix: "role:"
+    workflow: requalify-role
+    # Inputs that come from the ticket (role, failing_model) are added by the repair loop. These
+    # are the action-level ceilings; WorkService narrows them further to the parent and commission.
+    workflow_inputs:
+      budget_usd: 0.50
+    budget_seconds: 3600
+    oracle_check: role_route
+    mandate:
+      max_tier: curate
+      effects: [read, write]
+      changes: [config]
+      open_world: true
+      max_steps: 3
+      # Up to three candidates: an L1 screen (2 calls) and three work-role probes each.
+      max_paid_calls: 15
+      max_usd: 0.50
+      max_seconds: 3600
+      writes_originals: false
+    compensation: >
+      Restore the previous route for the role (shown, never run): call set_role_route with the exact
+      arguments role_assign returned as its compensation ({role, route: {host_id, model}} of the
+      previous assignment). The qualification runs recorded for the candidates stay as evidence.
+      Never touches the Lead.

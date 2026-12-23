@@ -1,0 +1,6 @@
+{
+  "name": "librarian",
+  "version": "3.0.2",
+  "description": "A research library over a vault of sources someone has actually read: phased research sessions, staging review and offerings, with the vault's own rules enforced by its MCP server.",
+  "keywords": ["research", "obsidian", "library", "sources", "mcp"]
+}

@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+/build/
+/dist/
+.venv/
+venv/
+env/
+
+# Node and TypeScript (obsidian/dist is the ready-built plugin, so it is kept)
+node_modules/
+ui/dist/
+
+# Databases and derived state
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db-journal
+
+# A library created inside a project folder: personal content, not application code
+.librarian-app/
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.token
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Working files
+scratch/
+*.tmp
+*.canvas.*.bak
+test-evidence/
+release-out/
+ui/work-board-*.png
+.cache/
+
+# Written when a wheel or release is built
+src/resource_librarian/standard/build_info.json

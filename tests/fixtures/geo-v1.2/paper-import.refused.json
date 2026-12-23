@@ -1,0 +1,41 @@
+{
+  "receipt_version": "1.2",
+  "receipt_kind": "paper_import",
+  "status": "refused",
+  "published": false,
+  "graph_id": "g_0123456789abcdef01234567",
+  "graph_label": "papers",
+  "document_id": null,
+  "cite_as": null,
+  "source_identity": {
+    "file_path": null,
+    "original_path": null,
+    "source_sha256": null,
+    "artifact_sha256": null,
+    "authorship": null,
+    "source_note_id": null
+  },
+  "counts": {
+    "documents_total": 0,
+    "sections": 0,
+    "claims": 0,
+    "concepts": 0,
+    "defines_concepts": 0,
+    "mentions_concepts": 0,
+    "page_count": null
+  },
+  "content_coverage": {
+    "basis": "refused",
+    "page_count_known": false,
+    "readable_words": 0,
+    "empty_input": false,
+    "reading_status": null
+  },
+  "paper_database": null,
+  "previous_paper_database": null,
+  "status_reasons": [
+    "PAPER_SCOPE: original is outside this graph provenance or source roots"
+  ],
+  "refusal_code": "PAPER_SCOPE",
+  "reason": "PAPER_SCOPE: original is outside this graph provenance or source roots"
+}

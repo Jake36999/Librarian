@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://geographer.local/contracts/v1.2/graph-building.receipt.schema.json",
+  "title": "Geo-Grapher Graph Building Receipt (v1.2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt_version",
+    "receipt_kind",
+    "status",
+    "graph_id",
+    "label",
+    "snapshot_id",
+    "parser_version",
+    "coverage",
+    "changed_entity_ids",
+    "counts",
+    "written",
+    "refusal_code",
+    "reason"
+  ],
+  "properties": {
+    "receipt_version": { "const": "1.2" },
+    "receipt_kind": { "const": "graph_building" },
+    "status": {
+      "type": "string",
+      "enum": ["complete", "partial", "refused", "not_applicable"]
+    },
+    "graph_id": { "type": ["string", "null"], "minLength": 1 },
+    "label": { "type": ["string", "null"], "minLength": 1 },
+    "snapshot_id": { "type": ["string", "null"], "minLength": 1 },
+    "parser_version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "extractor_version",
+        "python_grammar",
+        "normalization_version",
+        "adapters",
+        "version_id"
+      ],
+      "properties": {
+        "extractor_version": { "type": "string", "minLength": 1 },
+        "python_grammar": { "type": "string", "minLength": 1 },
+        "normalization_version": { "type": "string", "minLength": 1 },
+        "adapters": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "version_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "previous_parser_version": {
+          "type": ["object", "null"]
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "files_total",
+        "files_parsed",
+        "files_unparsed",
+        "empty_input",
+        "unparsed_files"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["complete", "partial", "refused", "not_applicable"]
+        },
+        "files_total": { "type": "integer", "minimum": 0 },
+        "files_parsed": { "type": "integer", "minimum": 0 },
+        "files_unparsed": { "type": "integer", "minimum": 0 },
+        "empty_input": { "type": "boolean" },
+        "unparsed_files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["repo_id", "rel_path", "language", "code", "message"],
+            "properties": {
+              "repo_id": { "type": "string", "minLength": 1 },
+              "rel_path": { "type": "string", "minLength": 1 },
+              "language": { "type": "string", "minLength": 1 },
+              "code": { "type": "string", "minLength": 1 },
+              "message": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "changed_entity_ids": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["basis", "previous_snapshot_id", "added", "changed", "deleted"],
+      "properties": {
+        "basis": { "type": "string", "minLength": 1 },
+        "previous_snapshot_id": { "type": ["string", "null"], "minLength": 1 },
+        "added": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "changed": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "deleted": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entities",
+        "relationships",
+        "evidence",
+        "documentary_incidences",
+        "files_total",
+        "files_parsed",
+        "files_unparsed"
+      ],
+      "properties": {
+        "entities": { "type": "integer", "minimum": 0 },
+        "relationships": { "type": "integer", "minimum": 0 },
+        "evidence": { "type": "integer", "minimum": 0 },
+        "documentary_incidences": { "type": "integer", "minimum": 0 },
+        "files_total": { "type": "integer", "minimum": 0 },
+        "files_parsed": { "type": "integer", "minimum": 0 },
+        "files_unparsed": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "written": { "type": "boolean" },
+    "refusal_code": { "type": ["string", "null"], "minLength": 1 },
+    "reason": { "type": ["string", "null"], "minLength": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "complete" } } },
+      "then": {
+        "properties": {
+          "written": { "const": true },
+          "snapshot_id": { "type": "string", "minLength": 1 },
+          "refusal_code": { "type": "null" },
+          "coverage": {
+            "properties": {
+              "status": { "const": "complete" },
+              "files_unparsed": { "const": 0 },
+              "unparsed_files": { "maxItems": 0 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "partial" } } },
+      "then": {
+        "properties": {
+          "written": { "const": true },
+          "snapshot_id": { "type": "string", "minLength": 1 },
+          "refusal_code": { "type": "null" },
+          "coverage": {
+            "properties": {
+              "status": { "const": "partial" },
+              "files_unparsed": { "minimum": 1 },
+              "unparsed_files": { "minItems": 1 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "refused" } } },
+      "then": {
+        "properties": {
+          "written": { "const": false },
+          "snapshot_id": { "type": "null" },
+          "refusal_code": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 },
+          "coverage": {
+            "properties": {
+              "status": { "const": "refused" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "not_applicable" } } },
+      "then": {
+        "properties": {
+          "written": { "const": false },
+          "snapshot_id": { "type": "null" },
+          "refusal_code": { "type": "null" },
+          "reason": { "type": "string", "minLength": 1 },
+          "coverage": {
+            "properties": {
+              "status": { "const": "not_applicable" }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+workflow: reindex-note
+purpose: rebuild the derived search index without altering any note or attached original (remedy R5)
+inputs:
+  rebuild: {type: boolean, default: true}
+steps:
+  - id: reindex
+    action: index
+    args: {rebuild: {from: inputs.rebuild}}
+outputs:
+  upserted: {from: steps.reindex.upserted}
+  rebuilt: {from: steps.reindex.rebuilt}
+  stats: {from: steps.reindex.stats}

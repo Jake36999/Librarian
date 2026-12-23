@@ -1,0 +1,9 @@
+{
+  "id": "librarian",
+  "name": "Librarian",
+  "version": "3.0.2",
+  "minAppVersion": "1.11.4",
+  "description": "A research library for this vault: phased research sessions, staging review and search, run by the local Librarian core.",
+  "author": "Librarian",
+  "isDesktopOnly": true
+}

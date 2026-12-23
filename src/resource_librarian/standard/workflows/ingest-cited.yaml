@@ -1,0 +1,20 @@
+workflow: ingest-cited
+purpose: record an external research report's cited links as evidence, then fetch and stage every cited arXiv or DOI paper (V1's ingest_resolved_links, declared)
+inputs:
+  path: {type: string}
+  tool_name: {type: string, default: "external research tool"}
+steps:
+  - id: trace
+    action: record_trace
+    args: {path: {from: inputs.path}, tool_name: {from: inputs.tool_name}}
+  - id: papers
+    each: {from: steps.trace.refs}
+    when: {from: item.identifier_kind, in: [arxiv, doi]}
+    action: ingest
+    args: {ref: {from: item.ref}}
+    on_error: continue
+outputs:
+  cited: {from: steps.trace.cited_links}
+  ingested: {from: steps.papers.count}
+  failed: {from: steps.papers.failed}
+  errors: {from: steps.papers.errors}

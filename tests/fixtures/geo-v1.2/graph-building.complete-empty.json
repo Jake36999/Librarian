@@ -1,0 +1,42 @@
+{
+  "receipt_version": "1.2",
+  "receipt_kind": "graph_building",
+  "status": "complete",
+  "graph_id": "g_111111111111111111111111",
+  "label": "empty-folder",
+  "snapshot_id": "snapshot:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "parser_version": {
+    "extractor_version": "python-ast-symtable-v6-comment-blocks-mention-filter",
+    "python_grammar": "3.11",
+    "normalization_version": "py-ast-v1",
+    "adapters": {},
+    "version_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "coverage": {
+    "status": "complete",
+    "files_total": 0,
+    "files_parsed": 0,
+    "files_unparsed": 0,
+    "empty_input": true,
+    "unparsed_files": []
+  },
+  "changed_entity_ids": {
+    "basis": "initial_snapshot",
+    "previous_snapshot_id": null,
+    "added": [],
+    "changed": [],
+    "deleted": []
+  },
+  "counts": {
+    "entities": 2,
+    "relationships": 0,
+    "evidence": 0,
+    "documentary_incidences": 0,
+    "files_total": 0,
+    "files_parsed": 0,
+    "files_unparsed": 0
+  },
+  "written": true,
+  "refusal_code": null,
+  "reason": null
+}
